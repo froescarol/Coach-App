@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Treino, Dieta & Peso</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 id="header-title">Treino do Dia</h1>
+      <p id="header-subtitle" class="subtitle">Carregando...</p>
+    </div>
+    <button id="btn-exportar" class="btn-outline" type="button">Backup</button>
+  </header>
+
+  <section id="alerta-ficha" class="alert-banner hidden" role="alert"></section>
+
+  <main id="app-content" class="container">
+    <!-- Aba 1: Treino -->
+    <section id="tab-treino" class="tab-panel active">
+      <div id="treino-sugestao" class="card"></div>
+      <div id="lista-exercicios"></div>
+      <button id="btn-finalizar-treino" class="btn-primary full-width" type="button">
+        Finalizar Treino do Dia
+      </button>
+    </section>
+
+    <!-- Aba 2: Dieta -->
+    <section id="tab-dieta" class="tab-panel">
+      <div class="card resumo-macros" id="resumo-macros-dia"></div>
+
+      <div class="card">
+        <h2>Registrar Alimento</h2>
+        <input type="text" id="busca-alimento" placeholder="Buscar alimento (ex: arroz cozido, frango, whey)..." />
+        <div id="resultados-busca" class="search-results"></div>
+
+        <div id="form-consumo" class="hidden stack-sm">
+          <p><strong id="alimento-selecionado-nome"></strong></p>
+          <label>
+            Peso consumido (g)
+            <input type="number" id="peso-consumido" min="1" step="1" value="100" />
+          </label>
+          <p id="previa-macros" class="muted"></p>
+          <button id="btn-add-consumo" class="btn-primary" type="button">Adicionar à Refeição</button>
+        </div>
+
+        <div class="row-actions mt-sm">
+          <button id="btn-abrir-cadastro-manual" class="btn-secondary" type="button">+ Cadastro Manual</button>
+          <label class="btn-secondary file-label">
+            Foto Tabela (OCR)
+            <input type="file" id="input-foto-tabela" accept="image/*" capture="environment" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div id="form-alimento-custom" class="card hidden">
+        <h3>Cadastrar Alimento / Tabela Nutricional</h3>
+        <label>Nome do alimento <input type="text" id="custom-nome" required /></label>
+        <label>Marca <input type="text" id="custom-marca" placeholder="Opcional" /></label>
+        <label>Porção de referência (g) <input type="number" id="custom-porcao" min="1" value="100" /></label>
+        <div class="grid-2">
+          <label>Calorias (kcal) <input type="number" id="custom-kcal" step="0.1" /></label>
+          <label>Carboidratos (g) <input type="number" id="custom-carbo" step="0.1" /></label>
+          <label>Proteínas (g) <input type="number" id="custom-prot" step="0.1" /></label>
+          <label>Gorduras (g) <input type="number" id="custom-gord" step="0.1" /></label>
+        </div>
+        <div class="row-actions">
+          <button id="btn-salvar-alimento-custom" class="btn-primary" type="button">Salvar Alimento</button>
+          <button id="btn-cancelar-custom" class="btn-outline" type="button">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Consumido Hoje</h3>
+        <ul id="lista-consumo-hoje" class="clean-list"></ul>
+      </div>
+    </section>
+
+    <!-- Aba 3: Peso & Cruzamento Semanal -->
+    <section id="tab-peso" class="tab-panel">
+      <div class="card">
+        <h2>Registro Semanal (Sexta-feira)</h2>
+        <div class="row-inline">
+          <input type="number" id="input-peso-kg" step="0.1" min="20" max="300" placeholder="Ex: 71.5" />
+          <input type="date" id="input-peso-data" />
+          <button id="btn-salvar-peso" class="btn-primary" type="button">Salvar</button>
+        </div>
+        <input type="text" id="input-peso-obs" class="mt-sm" placeholder="Observação opcional (ex: pós-refeição livre, retenção)..." />
+      </div>
+
+      <div class="card">
+        <h3>Evolução do Peso Corporal</h3>
+        <div id="grafico-peso"></div>
+      </div>
+
+      <div class="card">
+        <h3>Cruzamento Semanal: Treino × Calorias × Peso</h3>
+        <div id="cruzamento-semanal"></div>
+      </div>
+    </section>
+
+    <!-- Aba 4: Relatórios & Ficha (4 Meses) -->
+    <section id="tab-relatorios" class="tab-panel">
+      <div class="card" id="info-ciclo-ficha"></div>
+      <div class="card" id="relatorio-mensal-box"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" data-tab="tab-treino" type="button">Treino</button>
+    <button class="nav-btn" data-tab="tab-dieta" type="button">Dieta</button>
+    <button class="nav-btn" data-tab="tab-peso" type="button">Peso</button>
+    <button class="nav-btn" data-tab="tab-relatorios" type="button">Relatórios</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
