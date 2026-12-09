@@ -59,14 +59,37 @@ export class UIRenderer {
     this.el.listaExercicios.innerHTML = exercicios
       .map((ex) => {
         const ult = ex.ultimoRegistro();
-        const refTexto = ult ? `Último: ${ult.pesoKg} kg × ${ult.repeticoes} reps` : "Sem registro anterior";
+        const reps1 = ult?.repeticoesPorSerie?.[0] ?? ult?.repeticoes ?? "";
+        const reps2 = ult?.repeticoesPorSerie?.[1] ?? ult?.repeticoesPorSerie?.[0] ?? "";
+
+        const refTexto = ult
+          ? ult.repeticoesPorSerie?.length
+            ? `Último: ${ult.pesoKg} kg • Reps: ${ult.repeticoesPorSerie.join(" / ")}`
+            : `Último: ${ult.pesoKg} kg × ${ult.repeticoes} reps`
+          : ex.cargaRef
+          ? `Ref.: ${ex.cargaRef}${ex.repsRef ? ` (${ex.repsRef})` : ""}`
+          : "Sem registro anterior";
+
+        const seletorAgacho = ex.ehPadraoAgacho
+          ? `
+            <select class="select-agacho mt-sm" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;">
+              <option value="">Escolha o padrão de agacho do dia...</option>
+              ${(ficha.padroesAgacho || [])
+                .map((p) => `<option value="${p.nome}">${p.nome} — ${p.referencia}</option>`)
+                .join("")}
+            </select>
+          `
+          : "";
+
         return `
           <div class="card ex-item" data-ex-id="${ex.id}">
             <strong>${ex.nome}</strong> <span class="muted">(${ex.seriesAlvo} séries)</span>
             <p class="muted">${refTexto}</p>
+            ${seletorAgacho}
             <div class="row-inline mt-sm">
               <input type="number" class="input-peso" step="0.5" placeholder="Carga (kg)" value="${ult ? ult.pesoKg : ""}" />
-              <input type="number" class="input-reps" min="1" placeholder="Reps" value="${ult ? ult.repeticoes : ""}" />
+              <input type="number" class="input-reps-1" min="1" placeholder="Reps S1" value="${reps1}" />
+              <input type="number" class="input-reps-2" min="1" placeholder="Reps S2" value="${reps2}" />
             </div>
             <p class="status-preview muted mt-sm"></p>
           </div>

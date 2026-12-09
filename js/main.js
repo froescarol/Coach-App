@@ -111,10 +111,14 @@ class AppController {
       cards.forEach((card) => {
         const exId = card.dataset.exId;
         const peso = Number(card.querySelector(".input-peso")?.value);
-        const reps = Number(card.querySelector(".input-reps")?.value);
+        const r1 = Number(card.querySelector(".input-reps-1")?.value);
+        const r2 = Number(card.querySelector(".input-reps-2")?.value);
+
+        const repsArray = [r1, r2].filter((r) => Number.isFinite(r) && r > 0);
         const exercicio = this.ficha.exercicios.find((e) => e.id === exId);
-        if (exercicio && peso > 0 && reps > 0) {
-          itensSessao.push(exercicio.registrarCarga(peso, reps));
+
+        if (exercicio && peso > 0 && repsArray.length > 0) {
+          itensSessao.push(exercicio.registrarCarga(peso, repsArray));
         }
       });
 

@@ -127,10 +127,9 @@ input {
   width: 100%;
 }
 
-.row-actions, .row-inline {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+.row-actions, .row-inline > input {
+  min-width: 0;
+  flex: 1;
 }
 
 .grid-2 {

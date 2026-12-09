@@ -1,7 +1,20 @@
 export class RegistroCarga {
-  constructor(pesoKg, repeticoes, data = new Date().toISOString()) {
+  constructor(pesoKg, repeticoesOuArray, data = new Date().toISOString()) {
     this.pesoKg = Number(pesoKg);
-    this.repeticoes = Number(repeticoes);
+
+    if (Array.isArray(repeticoesOuArray)) {
+      this.repeticoesPorSerie = repeticoesOuArray
+        .map((r) => Number(r))
+        .filter((r) => Number.isFinite(r) && r > 0);
+      const soma = this.repeticoesPorSerie.reduce((acc, r) => acc + r, 0);
+      this.repeticoes = this.repeticoesPorSerie.length
+        ? Number((soma / this.repeticoesPorSerie.length).toFixed(1))
+        : 0;
+    } else {
+      this.repeticoes = Number(repeticoesOuArray) || 0;
+      this.repeticoesPorSerie = this.repeticoes > 0 ? [this.repeticoes] : [];
+    }
+
     this.data = data;
   }
 }
@@ -12,7 +25,9 @@ export class Exercicio {
     this.divisao = divisao;
     this.nome = nome;
     this.seriesAlvo = seriesAlvo;
-    this.registros = registros.map((r) => new RegistroCarga(r.pesoKg, r.repeticoes, r.data));
+    this.registros = registros.map(
+      (r) => new RegistroCarga(r.pesoKg, r.repeticoesPorSerie ?? r.repeticoes, r.data)
+    );
   }
 
   ultimoRegistro() {
